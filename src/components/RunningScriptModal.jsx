@@ -53,6 +53,9 @@ function RunningScriptModal({ openScriptModal, setOpenScriptModal, script }) {
 
       if (data.type === "exit") {
         setLogs((prev) => prev + data.code + "\n");
+      } else if (data.type === "prompt") {
+        setIsPrompting(true);
+        setLogs((prev) => prev + data.text + "\n");
       } else {
         setLogs((prev) => prev + data.text + "\n");
       }
@@ -78,6 +81,7 @@ function RunningScriptModal({ openScriptModal, setOpenScriptModal, script }) {
     }
     setLogs((prev) => prev + userInput + "\n"); // also show in logs
     setUserInput(""); // clear input box
+    setIsPrompting(false);
   };
 
   const handleModalClose = () => {
@@ -145,7 +149,12 @@ function RunningScriptModal({ openScriptModal, setOpenScriptModal, script }) {
               borderRadius: 1,
             }}
           />
-          <Button variant="contained" color="primary" onClick={handleSendInput}>
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={handleSendInput}
+            disabled={!isPrompt}
+          >
             Send
           </Button>
         </Box>
